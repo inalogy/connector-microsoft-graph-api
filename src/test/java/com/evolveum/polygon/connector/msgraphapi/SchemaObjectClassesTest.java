@@ -1,45 +1,38 @@
 package com.evolveum.polygon.connector.msgraphapi;
 
 import org.identityconnectors.framework.common.objects.ObjectClass;
-import org.identityconnectors.framework.common.objects.ObjectClassInfo;
 import org.identityconnectors.framework.common.objects.OperationOptions;
 import org.identityconnectors.framework.common.objects.Schema;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.testng.annotations.Test;
 
-import static org.testng.AssertJUnit.assertEquals;
 import static org.testng.AssertJUnit.assertNotNull;
 
 @Test(groups = "unit")
-public class SchemaDescriptionsTest {
+public class SchemaObjectClassesTest {
 
     @Test
-    public void testStaticObjectClassDescriptions() {
+    public void testStaticObjectClassesPresent() {
         Schema schema = new MockGraphEndpoint(null).getSchemaTranslator().getConnIdSchema();
 
-        assertDescription(schema, ObjectClass.ACCOUNT_NAME, "Microsoft Entra ID user account");
-        assertDescription(schema, ObjectClass.GROUP_NAME, "Microsoft Entra ID group");
-        assertDescription(schema, RoleProcessing.ROLE_NAME, "Microsoft Entra ID directory role");
-        assertDescription(schema, LicenseProcessing.OBJECT_CLASS_NAME,
-                "Microsoft 365 subscribed license SKU");
-        assertDescription(schema, ServicePrincipalProcessing.OBJECT_CLASS_NAME,
-                "Microsoft Entra ID enterprise application (service principal)");
+        assertObjectClass(schema, ObjectClass.ACCOUNT_NAME);
+        assertObjectClass(schema, ObjectClass.GROUP_NAME);
+        assertObjectClass(schema, RoleProcessing.ROLE_NAME);
+        assertObjectClass(schema, LicenseProcessing.OBJECT_CLASS_NAME);
+        assertObjectClass(schema, ServicePrincipalProcessing.OBJECT_CLASS_NAME);
     }
 
     @Test
-    public void testDiscoveredListObjectClassDescription() {
+    public void testDiscoveredListObjectClassPresent() {
         Schema schema = new SchemaDiscoveryGraphEndpoint().getSchemaTranslator().getConnIdSchema();
 
-        assertDescription(schema, "site-name~list-name",
-                "Microsoft SharePoint list item in site 'site-name', list 'list-name'");
+        assertObjectClass(schema, "site-name~list-name");
     }
 
-    private static void assertDescription(Schema schema, String objectClassType, String expectedDescription) {
-        ObjectClassInfo objectClassInfo = schema.findObjectClassInfo(objectClassType);
-        assertNotNull("Object class is missing: " + objectClassType, objectClassInfo);
-        assertEquals("Unexpected description for " + objectClassType,
-                expectedDescription, objectClassInfo.getDescription());
+    private static void assertObjectClass(Schema schema, String objectClassType) {
+        assertNotNull("Object class is missing: " + objectClassType,
+                schema.findObjectClassInfo(objectClassType));
     }
 
     private static class SchemaDiscoveryGraphEndpoint extends MockGraphEndpoint {

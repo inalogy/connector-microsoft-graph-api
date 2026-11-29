@@ -23,7 +23,7 @@
     <parent>
         <artifactId>connector-parent</artifactId>
         <groupId>com.evolveum.polygon</groupId>
-        <version>1.5.3.0-SNAPSHOT</version>
+        <version>1.5.3.0</version>
         <relativePath></relativePath>
     </parent>
 
@@ -40,6 +40,9 @@
         <connectorClass>MSGraphConnectorConnector</connectorClass>
         <!--  <slf4jVersion>1.6.1</slf4jVersion>-->
         <surefire.version>3.2.5</surefire.version>
+        <!-- connector-parent 1.5.3.0 defaults to ConnId 1.7.0.0-M0; midPoint 4.10.x ships ConnId 1.6.0.0
+             and refuses bundles whose ConnectorBundle-FrameworkVersion is newer than its own. -->
+        <connId.version>1.6.0.0</connId.version>
     </properties>
 
     <repositories>

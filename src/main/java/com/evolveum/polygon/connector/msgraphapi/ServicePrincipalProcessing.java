@@ -71,8 +71,7 @@ public class ServicePrincipalProcessing extends ObjectProcessing {
     @Override
     protected ObjectClassInfo objectClassInfo() {
         ObjectClassInfoBuilder builder = new ObjectClassInfoBuilder()
-                .setType(type())
-                .setDescription("Microsoft Entra ID enterprise application (service principal)");
+                .setType(type());
 
         builder.addAttributeInfo(readOnly(ATTR_APP_ID, String.class).build());
         builder.addAttributeInfo(readOnly(ATTR_DISPLAY_NAME, String.class).build());
