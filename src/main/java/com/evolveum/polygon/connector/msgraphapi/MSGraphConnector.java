@@ -481,6 +481,10 @@ public class MSGraphConnector implements Connector,
 
             roleProcessing.executeQueryForRole(query, handler, options);
 
+        } else if (objectClass.is(AgentIdentityProcessing.OBJECT_CLASS_NAME)) {
+            AgentIdentityProcessing agentIdentityProcessing = new AgentIdentityProcessing(getGraphEndpoint());
+            agentIdentityProcessing.executeQueryForAgentIdentity(query, handler, options);
+
         } else {
             LOG.warn("Provided ObjectClass is not supported, trying generic support");
             GenericListItemProcessing genericProcessing = new GenericListItemProcessing(getGraphEndpoint());
@@ -536,6 +540,10 @@ public class MSGraphConnector implements Connector,
         } else if (objectClass.is(RoleProcessing.ROLE_NAME)) { // __ROLE__
             RoleProcessing roleProcessing = new RoleProcessing(getGraphEndpoint());
             return roleProcessing.updateRole(uid, attrsDelta, options);
+
+        } else if (objectClass.is(AgentIdentityProcessing.OBJECT_CLASS_NAME)) {
+            // Without this branch the update would fall through to the SharePoint list item handling below
+            throw new UnsupportedOperationException("Agent identities are read-only in this connector version");
 
         } else {
             LOG.warn("Provided ObjectClass is not supported, trying generic support");

@@ -94,6 +94,38 @@ This are permissions which you need to add to your Entra ID (former Azure Active
 * RoleManagement.ReadWrite.Directory
 #### Optional: Sites management
 * Site.ReadWrite.All
+#### Optional: Entra agent identities (read-only)
+* AgentIdentity.Read.All
+
+`Directory.Read.All` does not give access to agent identities. Without `AgentIdentity.Read.All`, only operations
+on the `AgentIdentity` object class fail; all other object classes keep working.
+
+## Entra agent identities
+The `AgentIdentity` object class reads [Microsoft Entra agent identities](https://learn.microsoft.com/en-us/graph/api/resources/agentidentity),
+for example the identities of published Copilot Studio agents. It is read-only.
+
+| Attribute | Description |
+|---|---|
+| `__UID__`, `id` | Agent identity id |
+| `__NAME__`, `displayName` | Display name. Not unique. |
+| `accountEnabled` | Whether the agent can sign in |
+| `agentIdentityBlueprintId` | Blueprint the agent was created from |
+| `createdByAppId`, `createdDateTime` | Origin and creation time |
+| `servicePrincipalType`, `tags`, `disabledByMicrosoftStatus` | As returned by Microsoft Graph |
+| `sponsors` | Ids of the users who sponsor the agent (business accountability) |
+| `sponsorGroups` | Ids of the groups that sponsor the agent |
+| `owners` | Ids of the users who own the agent (technical administration). Not returned by default. |
+| `ownerServicePrincipals` | Ids of the service principals, including other agents, that own the agent. Not returned by default. |
+
+Sponsors are read in the same request as the agents. Microsoft Graph expands only one relationship per request, so
+owners take one extra request per agent and are read only when they are requested. An agent with 20 or more sponsors
+also takes an extra request, because Graph expands at most 20 related objects.
+
+Agents can be searched by equality on `__UID__`/`id`, `__NAME__`/`displayName` and `agentIdentityBlueprintId`.
+Other filters are rejected. Agents have no live sync; changes reach midPoint at the next reconciliation.
+
+In midPoint, `sponsors` can be used for an association with user accounts, so that each agent appears as an
+entitlement of the accounts that sponsor it.
 
 ## Resource Examples
 see [midpoint-samples - Microsoft Graph Connector](https://github.com/Evolveum/midpoint-samples/tree/master/samples/resources/msgraph)

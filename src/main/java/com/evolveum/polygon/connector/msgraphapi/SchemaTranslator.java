@@ -20,12 +20,14 @@ public class SchemaTranslator {
         GroupProcessing groupProcessing = new GroupProcessing(graphEndpoint);
         RoleProcessing roleProcessing = new RoleProcessing(graphEndpoint);
         LicenseProcessing licenseProcessing = new LicenseProcessing(graphEndpoint, this);
+        AgentIdentityProcessing agentIdentityProcessing = new AgentIdentityProcessing(graphEndpoint);
         GenericListItemProcessing genericListItemProcessing = new GenericListItemProcessing(graphEndpoint);
 
         userProcessing.buildUserObjectClass(schemaBuilder);
         groupProcessing.buildGroupObjectClass(schemaBuilder);
         roleProcessing.buildRoleObjectClass(schemaBuilder);
         licenseProcessing.buildLicenseObjectClass(schemaBuilder);
+        agentIdentityProcessing.buildAgentIdentityObjectClass(schemaBuilder);
         if (graphEndpoint.getConfiguration().isDiscoverSchema()) {
             genericListItemProcessing.buildSiteListObjectClasses(schemaBuilder);
         }

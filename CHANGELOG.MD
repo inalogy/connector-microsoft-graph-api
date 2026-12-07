@@ -8,6 +8,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Read-only support for Microsoft Entra agent identities
+    - New object class `AgentIdentity` with the agent's sponsors (users and groups) and owners (users and service principals).
+    - Requires the application permission `AgentIdentity.Read.All`.
+- Parent POM updated to the released `connector-parent` 1.5.3.0.
+
 - #41 Support for group directory role assignments
     - Enables querying directory roles assigned to groups.
     - Role assignments are retrieved via `/roleManagement/directory/roleAssignments` and exposed as a multivalued attribute on the group object.
